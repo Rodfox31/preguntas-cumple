@@ -1,6 +1,17 @@
 /* =========================================================
-   TRIVIA DEL CUMPLE — código compartido por la TV y los celulares
-   Firebase, hora del servidor, formas de las respuestas y sonidos.
+   JUEGOS DEL CUMPLE — código compartido por la TV, los celulares y el maestro
+   Firebase, hora del servidor, jugadores, avatares y sonidos.
+
+   Datos en Firebase (salas/<SALA>/…):
+     host          { id, sesion, conectado }   la TV que manda
+     estado        { juego, fase, partida, … } lo que se está mostrando
+     jugadores     <id> → { nombre, apodo, avatar, foto, totales, conectado, … }
+     fotos         <id> → imagen chica en base64 (aparte, para no enviarla a todos)
+     participantes <id> → hora en que entró al juego abierto
+     juegos        <juego> → { cerrado, jugadas }
+     ajustes, tv   opciones que cambia el maestro
+     ordenes       pedidos del maestro a la TV
+     respuestas (trivia) · toques (carrera) · pedidoGiro (ruleta)
    ========================================================= */
 'use strict';
 
@@ -67,7 +78,7 @@ function relojServidor(db) {
 /** Lo que se agrega a los links para seguir usando el emulador (solo en pruebas). */
 function parametroEmulador() {
   const emulador = new URLSearchParams(location.search).get('emulador');
-  return emulador ? `&emulador=${encodeURIComponent(emulador)}` : '';
+  return emulador ? `?emulador=${encodeURIComponent(emulador)}` : '';
 }
 
 function esLocal() {
@@ -75,10 +86,78 @@ function esLocal() {
 }
 
 /* ---------------------------------------------------------
-   Puntos finales (escala de la ruleta)
+   Jugadores, puntos y estado
    --------------------------------------------------------- */
 
-/** Convierte los puntos de la trivia a la escala chica: 1.800 → 2. */
+/** Lista de jugadores válidos (con su id) a partir del nodo de Firebase. */
+function listaDe(jugadores) {
+  return Object.keys(jugadores || {})
+    .filter((id) => jugadores[id] && typeof jugadores[id].nombre === 'string')
+    .map((id) => Object.assign({}, jugadores[id], { id }));
+}
+
+/** El apodo es lo que se ve en todos lados; si no hay, el nombre. */
+const comoSeLlama = (j) => (j && (j.apodo || j.nombre)) || '—';
+
+const puntosEn = (j, juego) => Number(j && j.totales && j.totales[juego]) || 0;
+const totalDe = (j) => ORDEN_JUEGOS.reduce((suma, juego) => suma + puntosEn(j, juego), 0);
+
+/** Agrega el puesto a una lista ya ordenada; con los mismos puntos se comparte. */
+function conPuestos(lista, valor) {
+  let puesto = 0;
+  return lista.map((j, i) => {
+    if (i === 0 || valor(j) !== valor(lista[i - 1])) puesto = i + 1;
+    return Object.assign({}, j, { puesto });
+  });
+}
+
+/** Ranking general: la suma de los tres juegos. */
+function rankingGeneral(jugadores) {
+  const lista = listaDe(jugadores).sort((a, b) => totalDe(b) - totalDe(a) || comoSeLlama(a).localeCompare(comoSeLlama(b)));
+  return conPuestos(lista, totalDe);
+}
+
+const MEDALLAS = ['', '🥇', '🥈', '🥉'];
+
+/** Identifica el momento exacto del juego: evita que un toque repetido avance dos veces. */
+function claveDe(estado) {
+  return ['juego', 'partida', 'fase', 'indice', 'giro']
+    .map((campo) => (estado && estado[campo] !== undefined && estado[campo] !== null ? estado[campo] : ''))
+    .join('|');
+}
+
+const COLORES_JUGADOR = ['#FF2D87', '#7B2FF7', '#00A6E8', '#12B76A', '#FF7B00', '#E3243B', '#00B3A4', '#C13BF0'];
+
+function colorDe(id) {
+  let h = 0;
+  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+  return COLORES_JUGADOR[h % COLORES_JUGADOR.length];
+}
+
+/** Círculo con la foto del jugador o, si no subió, su avatar. */
+function crearAvatar(j, foto) {
+  const marco = crear('span', 'avatar');
+  marco.style.setProperty('--color', colorDe((j && j.id) || ''));
+  if (typeof foto === 'string' && /^data:image\/(jpeg|png|webp);base64,/.test(foto)) {
+    const img = document.createElement('img');
+    img.alt = '';
+    img.src = foto;
+    marco.appendChild(img);
+  } else {
+    marco.textContent = AVATARES.indexOf(j && j.avatar) !== -1 ? j.avatar : AVATARES[0];
+  }
+  return marco;
+}
+
+/** Crea un elemento con clase y texto. */
+function crear(etiqueta, clase, texto) {
+  const e = document.createElement(etiqueta);
+  if (clase) e.className = clase;
+  if (texto !== undefined) e.textContent = texto;
+  return e;
+}
+
+/** Convierte los puntos de la trivia a la escala del ranking: 1.800 → 2. */
 function puntosFinales(puntosTrivia) {
   return Math.round((puntosTrivia || 0) / PUNTOS_TRIVIA_POR_PUNTO);
 }
@@ -235,6 +314,20 @@ function crearSonido({ volumen = 0.8, alCambiar = () => {} } = {}) {
       nota(N.G4, t, 0.18, { tipo: 'sawtooth', vol: 0.1 });
       nota(N.C4 * 1.5, t + 0.2, 0.35, { tipo: 'sawtooth', vol: 0.1, hasta: N.C4 });
     },
+    /** Clavija de la ruleta. */
+    clavija() {
+      nota(1300, ctx.currentTime, 0.035, { tipo: 'triangle', vol: 0.22, hasta: 450 });
+    },
+    /** Largada de la carrera. */
+    largada() {
+      nota(1320, ctx.currentTime, 0.6, { tipo: 'square', vol: 0.12 });
+    },
+    /** Salió 0 en la ruleta. */
+    triste() {
+      const t = ctx.currentTime + 0.05;
+      [293.66, 277.18, 261.63].forEach((f, i) => nota(f, t + i * 0.42, 0.38, { tipo: 'sawtooth', vol: 0.1 }));
+      nota(246.94, t + 1.26, 1.3, { tipo: 'sawtooth', vol: 0.1, vibrato: 7, hasta: 238 });
+    },
     /** Fanfarria final de ganadores. */
     fanfarria() {
       const t = ctx.currentTime + 0.05;
@@ -260,5 +353,5 @@ function crearSonido({ volumen = 0.8, alCambiar = () => {} } = {}) {
     return mudo;
   }
 
-  return { activar, activo, tocar, alternarMudo };
+  return { activar, activo, tocar, alternarMudo, enMudo: () => mudo };
 }

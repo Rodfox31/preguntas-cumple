@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14052e">
+  <meta name="robots" content="noindex">
+  <title>Maestro · Juegos del Cumple</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Luckiest+Guy&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20">
+</head>
+<body class="jugador maestro">
+  <header class="j-cabecera">
+    <span class="j-nombre">🎛️ Maestro</span>
+    <span class="m-tele" id="tele">Conectando…</span>
+    <span class="j-conexion" id="conexion" data-estado="conectando"></span>
+  </header>
+
+  <main class="j-contenido">
+    <!-- Lo que está pasando en la tele y qué se puede hacer -->
+    <section class="m-bloque m-ahora">
+      <h2 class="m-titulo" id="ahoraTitulo">En la tele</h2>
+      <p class="m-texto" id="ahoraTexto"></p>
+      <button class="j-boton" id="botonPrincipal" type="button" hidden></button>
+      <div class="m-fila" id="ahoraAcciones"></div>
+    </section>
+
+    <section class="m-bloque">
+      <h2 class="m-titulo">Juegos</h2>
+      <div id="juegos"></div>
+      <button class="m-boton m-boton--dorado" id="botonFinal" type="button">🏆 Mostrar resultado final</button>
+    </section>
+
+    <section class="m-bloque">
+      <h2 class="m-titulo">Jugadores <span id="cantidad"></span></h2>
+      <div id="jugadores"></div>
+    </section>
+
+    <section class="m-bloque">
+      <h2 class="m-titulo">Mostrar en la tele</h2>
+      <form class="m-form" id="formMensaje">
+        <input id="inputMensaje" maxlength="60" placeholder="Mensaje, por ejemplo: ¡A cortar la torta!" aria-label="Mensaje para la tele">
+        <button class="m-boton" type="submit">Mostrar</button>
+        <button class="m-boton" id="quitarMensaje" type="button" hidden>Quitar</button>
+      </form>
+      <form class="m-form" id="formTitulo">
+        <input id="inputTitulo" maxlength="28" aria-label="Título de la tele">
+        <button class="m-boton" type="submit">Cambiar título</button>
+      </form>
+      <div class="m-fila">
+        <button class="m-boton" id="botonConfeti" type="button">🎊 Confeti</button>
+        <button class="m-boton" id="botonMudo" type="button"></button>
+      </div>
+    </section>
+
+    <section class="m-bloque">
+      <h2 class="m-titulo">Empezar de nuevo</h2>
+      <div class="m-fila">
+        <button class="m-boton m-boton--peligro" id="puntosCero" type="button">Puntos a cero</button>
+        <button class="m-boton m-boton--peligro" id="borrarTodo" type="button">Borrar todo</button>
+      </div>
+    </section>
+  </main>
+
+  <p class="j-aviso" id="jAviso" role="status" hidden></p>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="config.js?v=20"></script>
+  <script src="comun.js?v=20"></script>
+  <script src="maestro/maestro.js?v=20"></script>
+</body>
+</html>

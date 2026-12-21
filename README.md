@@ -1,51 +1,83 @@
-# 🎉 Trivia del Cumple
+# 🎉 Juegos del Cumple
 
-Juego de preguntas estilo Kahoot para proyectar en la tele, con hasta 20 celulares como controles. Corre entero en el navegador (GitHub Pages) y usa Firebase Realtime Database para sincronizar.
+Tres juegos para una fiesta, con la tele como pantalla y hasta 20 celulares como controles: **Trivia**, **Carrera de toques** y **Ruleta**. Los puntos de los tres se suman en un ranking general. Corre entero en el navegador (GitHub Pages) y usa Firebase Realtime Database para sincronizar.
 
-- **TV:** `index.html`. Sala de espera con código y QR, preguntas con cuenta regresiva, resultados con gráfico y Top 5, y el podio final.
-- **Celular:** `player.html`. Se entra con el QR, se pone el nombre y se juega con 4 botones de colores y formas. Las respuestas se leen en la tele.
+| Pantalla | Dirección | Para qué |
+|---|---|---|
+| **TV** | `rodfox31.github.io/preguntas-cumple` | Ranking, juegos disponibles, QR y los juegos |
+| **Jugadores** | la abre el QR (`player.html`) | Perfil, puntos y controles |
+| **Maestro** | `rodfox31.github.io/preguntas-cumple/maestro.html` | Abrir juegos y manejar la tele |
 
-## Antes de la fiesta
+## Cómo se usa
 
-1. Seguí **[guia_firebase.md](guia_firebase.md)** y pegá tu configuración en `config.js`.
-2. Cambiá las preguntas en `preguntas.js` (y el título en `config.js`, si querés). Cada pregunta tiene subtítulos en japonés (`preguntaJa` y `opcionesJa`) que se ven en la TV; se apagan con `MOSTRAR_JAPONES` en `config.js`.
-3. Subí los cambios. Si cambiaste el código (no solo las preguntas), subí el `?v=…` de `index.html` y `player.html` para que los navegadores no usen archivos viejos guardados.
+1. Abrir la dirección en la tele y apretar **OK** una vez: activa el sonido y la pantalla completa.
+2. Abrir `maestro.html` en el celular de quien organiza. No pide usuario ni clave: entra siempre directo. Conviene guardarla en la pantalla de inicio.
+3. Cada invitado escanea el QR, pone nombre y apodo, y sube una foto o elige un avatar.
+4. El maestro **abre** un juego, los jugadores tocan **Entrar** y el maestro toca **Empezar**.
+5. Al terminar: podio → tabla → ranking con los puntos sumados.
+6. Después de los tres juegos, el maestro toca **Mostrar resultado final**.
 
-## Cómo se juega
+## Los juegos
 
-1. En la tele, abrí **`rodfox31.github.io/preguntas-cumple`** y apretá **OK** una vez: eso activa el sonido.
-2. Los invitados escanean el QR (o entran a la página del juego y escriben el código de 4 números).
-3. Con **OK** empieza la partida. Hay **40 preguntas de cultura general** (música, cine, deportes y cultura general): 20 de nivel intermedio y 20 de dificultad extrema. Cada partida usa 20 al azar, sin repetir entre partidas hasta que salieron todas. Cada pregunta termina cuando se acaba el tiempo o cuando respondieron todos.
-4. En los resultados, **OK** pasa a la siguiente pregunta. Después de la última: **OK** → podio → **OK** → tabla final con todos → **OK** → partida nueva.
+| Juego | Cómo se juega | Puntos por partida |
+|---|---|---|
+| 🧠 **Trivia** | Preguntas en la tele, respuestas con 4 botones de colores. Más rápido, más puntos | Los puntos de la partida ÷ 1.000 (0 a 20 con 20 preguntas) |
+| 🏁 **Carrera** | Todos tocan a la vez; el avatar avanza hasta la meta | 10 para el primero, bajando hasta 1 para el último. Sin toques, 0 |
+| 🎡 **Ruleta** | Por turnos sorteados; cada uno gira desde su celular | Lo que salga, de 0 a 10 por giro |
 
-### Reiniciar la partida
+Si un juego se repite, los puntos se acumulan.
 
-Durante la partida hay un botón **↺ Nueva partida** abajo a la derecha: se toca con el puntero del control remoto (o con el mouse) y pide confirmación. Si la tele se maneja con flechas, queda marcado **Cancelar** por defecto; las flechas cambian de botón, **OK** elige y **Atrás** cancela. Los puntos vuelven a cero y los jugadores conectados siguen adentro. Recargar la página **no** reinicia: retoma la partida donde estaba.
+- **Trivia:** cada respuesta correcta da entre 1.000 (al instante) y 500 (en el último segundo). Hay 40 preguntas y no se repiten hasta que salieron todas.
+- **Carrera:** termina cuando llegan todos o a los 40 segundos.
+- **Ruleta:** hay 30 segundos para girar. Quien no gira vuelve al final de la fila una vez.
+- **Quien llega tarde** a un juego empezado entra en la pregunta siguiente (trivia) o al final de la fila (ruleta). La carrera hay que esperarla.
 
-### Teclas en la TV
+## Qué puede hacer el maestro
+
+- Abrir un juego, avanzar, saltar un turno o girar por alguien.
+- **Terminar y sumar** (corta ahora con los puntos conseguidos) o **Cerrar sin sumar**.
+- Elegir cantidad de preguntas, largo de la carrera y giros por jugador, o marcar un juego como no disponible.
+- Sumar o restar puntos y quitar jugadores.
+- Mostrar un mensaje en la tele, cambiar el título, lanzar confeti y silenciar.
+- **Puntos a cero** (los jugadores siguen adentro) o **Borrar todo** (para otra fiesta).
+
+La tele es la que ejecuta los juegos: tiene que estar abierta para que el maestro pueda manejarlos.
+
+### Control remoto y teclado de la TV
 
 | Tecla | Acción |
 |---|---|
-| `OK` / `Enter` / espacio / `→` | Avanzar |
-| `N` (o la tecla roja del control, si la tele la deja pasar) | Partida nueva (pide confirmación) |
-| `F` | Pantalla completa |
-| `M` | Silenciar |
+| Flechas y `OK` | En el ranking: elegir y abrir un juego |
+| `OK` / espacio / `→` | En un juego: avanzar |
+| `N` (o la tecla roja) | Cerrar el juego (pide confirmación) |
+| `F` / `M` | Pantalla completa / silenciar |
 
-## Puntaje
+## Personalizar
 
-Estilo Kahoot: una respuesta correcta da entre **1000 puntos** (al instante) y **500** (en el último segundo); una incorrecta, 0. La hora de cada respuesta la pone el servidor de Firebase, así que no influye el reloj de cada celular.
+- **`config.js`**: título, textos de cada juego, avatares, valores iniciales, puntos de la carrera y tajadas de la ruleta.
+- **`preguntas.js`**: las preguntas. Los subtítulos en japonés se apagan con `MOSTRAR_JAPONES` en `config.js`.
+- Si cambia el código, hay que subir el número `?v=…` en `index.html`, `player.html` y `maestro.html` para que los navegadores no usen archivos viejos.
 
-**Puntos finales:** en el podio, la tabla final y los celulares, los puntos se pasan a la escala de la ruleta: se dividen por 1.000 y se redondean (1.800 → **2**). Con 20 preguntas el máximo es 20. El divisor se cambia en `config.js` (`PUNTOS_TRIVIA_POR_PUNTO`; con 2000 el máximo queda en 10).
+Firebase ya está configurado. Para usar otro proyecto, ver [guia_firebase.md](guia_firebase.md).
 
 ## Detalles
 
-- **Si se recarga la TV o un celular**, cada uno vuelve a donde estaba, con sus puntos.
-- **Si alguien llega tarde**, se suma desde la pregunta siguiente.
-- **"Partida nueva"** pone los puntos en cero y saca a quien ya no está conectado.
-- **Las salas de más de 2 días se borran solas.**
-- **En una Smart TV** la página usa un modo liviano (menos confeti).
-- **Las preguntas están en un archivo público:** un invitado muy curioso podría leer las respuestas.
+- **Si se recarga la TV, un celular o el maestro**, vuelve a donde estaba.
+- **Una sola TV manda.** Si se abre la página en otra, pregunta antes de tomar el control.
+- **Las fotos** se recortan y achican en el celular y se guardan en la misma base. **Borrar todo** las elimina.
+- **No hay seguridad fuerte:** quien conozca la dirección del maestro puede usarla, y las preguntas y respuestas están en un archivo público.
+
+## Cómo está organizado
+
+```
+config.js · preguntas.js · comun.js   configuración y código compartido (los datos de Firebase se explican en comun.js)
+index.html      tv/nucleo.js · trivia.js · carrera.js · ruleta.js · tv.js
+player.html     jugador/nucleo.js · trivia.js · carrera.js · ruleta.js · jugador.js
+maestro.html    maestro/maestro.js
+```
+
+Cada juego es un módulo independiente con las mismas funciones (ver `tv/nucleo.js`).
 
 ## Probar sin Firebase (para programar)
 
-Con el [emulador oficial](https://firebase.google.com/docs/emulator-suite) corriendo en `127.0.0.1:9000` con las reglas de `database.rules.json`, agregá `?emulador=127.0.0.1:9000` a la dirección de la TV. El QR lo pasa también a los celulares.
+Con el [emulador oficial](https://firebase.google.com/docs/emulator-suite) corriendo en `127.0.0.1:9000` con las reglas de `database.rules.json`, agregar `?emulador=127.0.0.1:9000` a la dirección de la TV y del maestro. El QR lo pasa también a los celulares.

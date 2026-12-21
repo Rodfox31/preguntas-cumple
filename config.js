@@ -1,25 +1,92 @@
 /* =========================================================
-   TRIVIA DEL CUMPLE — configuración
+   JUEGOS DEL CUMPLE — configuración
    ========================================================= */
 'use strict';
 
-// ✏️ Título que se ve en la TV y en los celulares.
-const TITULO = '¡Trivia del Cumple!';
+// ✏️ Título que se ve en la TV y en los celulares (el maestro puede cambiarlo en vivo).
+const TITULO = '¡Juegos del Cumple!';
 
-// Máximo de jugadores por sala.
+// Sala única: la TV, los celulares y el maestro usan siempre esta.
+// Son 4 números porque así lo piden las reglas de Firebase (database.rules.json).
+const SALA = '0001';
+
+// Máximo de jugadores.
 const MAX_JUGADORES = 20;
+
+/* ---------------------------------------------------------
+   ✏️ LOS TRES JUEGOS
+   --------------------------------------------------------- */
+
+const ORDEN_JUEGOS = ['trivia', 'carrera', 'ruleta'];
+
+const JUEGOS = {
+  trivia: {
+    nombre: 'Trivia',
+    emoji: '🧠',
+    descripcion: 'Preguntas contra reloj',
+    pasos: ['Lee la pregunta en la tele', 'Toca el color de la respuesta', 'Más rápido = más puntos'],
+  },
+  carrera: {
+    nombre: 'Carrera',
+    emoji: '🏁',
+    descripcion: 'Toques a toda velocidad',
+    pasos: ['Espera la cuenta: 3, 2, 1…', 'Toca el botón lo más rápido posible', 'El primero en llegar suma más'],
+  },
+  ruleta: {
+    nombre: 'Ruleta',
+    emoji: '🎡',
+    descripcion: 'Un giro, de 0 a 10 puntos',
+    pasos: ['La tele anuncia el turno', 'Gira la ruleta desde el celular', 'Suma lo que salga'],
+  },
+};
+
+// Avatares para quien no quiere subir una foto.
+const AVATARES = ['🦊', '🐼', '🦁', '🐸', '🐵', '🦄', '🐙', '🐧', '🐯', '🐨', '🐶', '🐱', '🦖', '🐝', '🦉', '👽', '🤖', '👻', '🎃', '🤠'];
+
+// ✏️ Valores iniciales; el maestro los puede cambiar desde su pantalla.
+const AJUSTES_INICIALES = {
+  preguntas: 20, // preguntas por partida de trivia (se eligen al azar)
+  meta: 100,     // toques para llegar a la meta en la carrera
+  giros: 1,      // giros por jugador en la ruleta
+};
+
+// Carrera: el primero suma puntosPrimero y el último 1; quien no toca, 0.
+const CARRERA = { segundosMaximo: 40, puntosPrimero: 10 };
+
+// Ruleta: segundos para girar antes de perder el turno (vuelve al final de la fila una vez).
+const RULETA = { segundosTurno: 30, segundosResultado: 6 };
+
+/*
+  ✏️ Tajadas de la ruleta: todas del mismo tamaño. "cantidad" es cuántas veces
+  aparece cada número (más tajadas = más chances).
+  festejo: 'triste' | 'normal' | 'jackpot'
+*/
+const SECTORES = [
+  { puntos: 0, cantidad: 3, color: '#7B2FF7', festejo: 'triste', descripcion: 'Esta vez no hay puntos.' },
+  { puntos: 1, cantidad: 3, color: '#FF2D87', festejo: 'normal', descripcion: 'Algo es algo.' },
+  { puntos: 2, cantidad: 3, color: '#C13BF0', festejo: 'normal', descripcion: 'Poquito, pero cuenta.' },
+  { puntos: 3, cantidad: 3, color: '#12B76A', festejo: 'normal', descripcion: 'Suma, y suma bien.' },
+  { puntos: 4, cantidad: 2, color: '#00A6E8', festejo: 'normal', descripcion: 'Ni mucho ni poco.' },
+  { puntos: 5, cantidad: 2, color: '#00B3A4', festejo: 'normal', descripcion: '¡Mitad de tabla, nada mal!' },
+  { puntos: 6, cantidad: 2, color: '#7CB800', festejo: 'normal', descripcion: '¡Muy buena tirada!' },
+  { puntos: 7, cantidad: 2, color: '#E3243B', festejo: 'normal', descripcion: '¡El número de la suerte!' },
+  { puntos: 8, cantidad: 2, color: '#FF7B00', festejo: 'normal', descripcion: '¡Una tirada de lujo!' },
+  { puntos: 9, cantidad: 1, color: '#2B50FF', festejo: 'normal', descripcion: '¡Casi el máximo!' },
+  { puntos: 10, cantidad: 1, color: '#FFB800', festejo: 'jackpot', descripcion: '¡El premio mayor de la noche!' },
+];
+
+/* ---------------------------------------------------------
+   Trivia
+   --------------------------------------------------------- */
 
 // ✏️ Subtítulos en japonés debajo de cada pregunta y respuesta (en la TV).
 //    Poné false para mostrar solo el español.
 const MOSTRAR_JAPONES = true;
 
-// ✏️ Preguntas por partida: se eligen al azar entre todas las de preguntas.js.
-const PREGUNTAS_POR_PARTIDA = 20;
-
 /*
-  ✏️ Puntos finales (podio, tabla final y celulares): los puntos de la trivia
-  se dividen por este número y se redondean, para que queden en la misma
-  escala que la ruleta. Con 1000: 1.800 → 2, 3.400 → 3, 500 → 1.
+  ✏️ Puntos que la trivia aporta al ranking: los puntos de la partida se
+  dividen por este número y se redondean, para que queden en la misma
+  escala que los otros juegos. Con 1000: 1.800 → 2, 3.400 → 3, 500 → 1.
   Con 20 preguntas el máximo es 20; si querés que el máximo sea 10, poné 2000.
 */
 const PUNTOS_TRIVIA_POR_PUNTO = 1000;

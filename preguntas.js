@@ -1,12 +1,12 @@
 /* =========================================================
-   TRIVIA DEL CUMPLE — preguntas de cultura general
+   JUEGOS DEL CUMPLE — preguntas de la trivia, de cultura general
    (música, cine, deportes y cultura general, con subtítulos en japonés)
    - id 1 a 20: nivel intermedio.
    - id 21 a 40: dificultad extrema.
 
    ✏️ EDITÁ ACÁ LAS PREGUNTAS
-   En cada partida se eligen al azar PREGUNTAS_POR_PARTIDA (config.js)
-   de esta lista, y no se repiten entre partidas hasta que salieron todas.
+   En cada partida se eligen al azar algunas (20, o las que elija
+   el maestro) de esta lista, y no se repiten entre partidas hasta que salieron todas.
    Con 40 preguntas y 20 por partida: 2 partidas sin repetir.
 
    - id:         número único (sirve para no repetir preguntas entre partidas).
