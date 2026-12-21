@@ -10,8 +10,9 @@ const TITULO = '¡Juegos del Cumple!';
 // Son 4 números porque así lo piden las reglas de Firebase (database.rules.json).
 const SALA = '0001';
 
-// Máximo de jugadores.
-const MAX_JUGADORES = 20;
+// Máximo de jugadores: 20 invitados y un margen por si alguien entra dos veces.
+// Las pantallas de la TV están preparadas para 30 como mucho.
+const MAX_JUGADORES = 30;
 
 /* ---------------------------------------------------------
    ✏️ LOS TRES JUEGOS

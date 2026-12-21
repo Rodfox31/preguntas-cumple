@@ -1,6 +1,6 @@
 # 🎉 Juegos del Cumple
 
-Tres juegos para una fiesta, con la tele como pantalla y hasta 20 celulares como controles: **Trivia**, **Carrera de toques** y **Ruleta**. Los puntos de los tres se suman en un ranking general. Corre entero en el navegador (GitHub Pages) y usa Firebase Realtime Database para sincronizar.
+Tres juegos para una fiesta, con la tele como pantalla y hasta 30 celulares como controles: **Trivia**, **Carrera de toques** y **Ruleta**. Los puntos de los tres se suman en un ranking general. Corre entero en el navegador (GitHub Pages) y usa Firebase Realtime Database para sincronizar.
 
 | Pantalla | Dirección | Para qué |
 |---|---|---|

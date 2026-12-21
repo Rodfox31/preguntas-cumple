@@ -113,6 +113,13 @@ function mezclar(lista) {
   return lista;
 }
 
+/** Reparte una lista en dos columnas si hace falta y achica las filas cuando son muchas. */
+function acomodarLista(lista, cantidad) {
+  lista.classList.toggle('dos-columnas', cantidad > 10);
+  lista.classList.toggle('muchas', cantidad > 20);
+  lista.style.gridTemplateRows = cantidad > 10 ? `repeat(${Math.max(10, Math.ceil(cantidad / 2))}, auto)` : '';
+}
+
 /* ---------------------------------------------------------
    Sala de entrada (igual para los tres juegos)
    --------------------------------------------------------- */
@@ -144,6 +151,7 @@ function pintarSala() {
   porId('palabraJugadores').textContent = lista.length === 1 ? 'jugador' : 'jugadores';
   porId('salaVacio').hidden = lista.length > 0;
   const chips = porId('listaJugadores');
+  chips.classList.toggle('muchas', lista.length > 20);
   chips.textContent = '';
   lista.forEach((j) => {
     const chip = crear('li', nuevos.indexOf(j.id) !== -1 ? 'chip nuevo' : 'chip');
@@ -228,7 +236,7 @@ function mostrarTabla() {
   porId('tablaTitulo').textContent = final ? 'Tabla final' : `Puntos de la ${JUEGOS[estado.juego].nombre}`;
   const filas = estado.resultados || [];
   const lista = porId('tablaFinal');
-  lista.classList.toggle('dos-columnas', filas.length > 10);
+  acomodarLista(lista, filas.length);
   lista.textContent = '';
   filas.forEach((f, i) => {
     const fila = crear('li', f.puesto <= 3 ? `final-fila final-fila--${f.puesto}` : 'final-fila');

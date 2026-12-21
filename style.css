@@ -137,7 +137,6 @@ body.tv {
 .ranking { display: grid; grid-template-columns: minmax(0, 1fr); grid-row-gap: 0.9vh; margin: 0; padding: 0; list-style: none; }
 .ranking.dos-columnas {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-rows: repeat(10, auto);
   grid-auto-flow: column;
   grid-column-gap: 1.2vw;
 }
@@ -166,6 +165,9 @@ body.tv {
 .dos-columnas .ranking-desglose { font-size: 0.68em; }
 .dos-columnas .ranking-desglose span { min-width: 2.7vw; }
 .dos-columnas .ranking-total { min-width: 3vw; }
+
+.ranking.muchas { grid-row-gap: 0.5vh; }
+.muchas .ranking-fila { --cara: 3.8vh; height: 4.6vh; font-size: 2.3vh; }
 
 .hub-lado { display: flex; flex-direction: column; min-height: 0; }
 .hub-qr {
@@ -255,6 +257,7 @@ body.tv {
   box-shadow: 0 0.5vh 0 rgba(0, 0, 0, 0.3);
 }
 .chip .avatar { margin-right: 0.7vw; background: rgba(255, 255, 255, 0.28); }
+.muchas .chip { --cara: 4.2vh; margin: 0.4vh; font-size: 2.4vh; }
 .chip.nuevo { animation: pop 0.6s cubic-bezier(0.2, 1.6, 0.4, 1); }
 
 /* ---------- Pregunta ---------- */
@@ -698,7 +701,6 @@ body.tv {
 }
 .tabla-final-lista.dos-columnas {
   grid-template-columns: minmax(0, 44vw) minmax(0, 44vw);
-  grid-template-rows: repeat(10, auto);
   grid-auto-flow: column;
   grid-column-gap: 2vw;
 }
@@ -751,6 +753,12 @@ body.tv {
   font-size: 3.6vh;
   text-align: center;
 }
+
+.tabla-final-lista.muchas { grid-row-gap: 0.4vh; }
+.muchas .final-fila { --cara: 3.4vh; padding-top: 0.2vh; padding-bottom: 0.2vh; font-size: 2.3vh; }
+.muchas .final-puesto { width: 3.6vh; height: 3.6vh; font-size: 2vh; }
+.muchas .final-puntos { padding-top: 0.3vh; font-size: 2.6vh; }
+.muchas .final-detalle { font-size: 1.8vh; }
 
 /* ---------- Configuración pendiente, avisos y confeti ---------- */
 

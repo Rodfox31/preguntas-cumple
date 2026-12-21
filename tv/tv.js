@@ -23,7 +23,7 @@ function pintarHub() {
   const lista = rankingGeneral(jugadores);
   porId('hubVacio').hidden = lista.length > 0;
   const ranking = porId('ranking');
-  ranking.classList.toggle('dos-columnas', lista.length > 10);
+  acomodarLista(ranking, lista.length);
   ranking.textContent = '';
   lista.forEach((j) => {
     const total = totalDe(j);
