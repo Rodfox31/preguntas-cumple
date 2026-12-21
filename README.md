@@ -27,7 +27,7 @@ Tres juegos para una fiesta, con la tele como pantalla y hasta 30 celulares como
 
 Si un juego se repite, los puntos se acumulan.
 
-- **Trivia:** cada respuesta correcta da entre 1.000 (al instante) y 500 (en el último segundo). Hay 40 preguntas y no se repiten hasta que salieron todas.
+- **Trivia:** cada respuesta correcta da entre 1.000 (al instante) y 500 (en el último segundo). Hay dos niveles, **simple** e **intermedio** (difícil), con 50 preguntas cada uno: 20 de cultura general, 10 de bordado y tejido, 10 de Taylor Swift y 10 de galgos. Cada partida mantiene esa proporción y no repite preguntas hasta que salieron todas.
 - **Carrera:** termina cuando llegan todos o a los 40 segundos.
 - **Ruleta:** hay 30 segundos para girar. Quien no gira vuelve al final de la fila una vez.
 - **Quien llega tarde** a un juego empezado entra en la pregunta siguiente (trivia) o al final de la fila (ruleta). La carrera hay que esperarla.
@@ -36,7 +36,7 @@ Si un juego se repite, los puntos se acumulan.
 
 - Abrir un juego, avanzar, saltar un turno o girar por alguien.
 - **Terminar y sumar** (corta ahora con los puntos conseguidos) o **Cerrar sin sumar**.
-- Elegir cantidad de preguntas, largo de la carrera y giros por jugador, o marcar un juego como no disponible.
+- Elegir el nivel de la trivia (también con la sala ya abierta, antes de empezar), cantidad de preguntas, largo de la carrera y giros por jugador, o marcar un juego como no disponible.
 - Sumar o restar puntos y quitar jugadores.
 - Mostrar un mensaje en la tele, cambiar el título, lanzar confeti y silenciar.
 - **Puntos a cero** (los jugadores siguen adentro) o **Borrar todo** (para otra fiesta).
@@ -55,7 +55,7 @@ La tele es la que ejecuta los juegos: tiene que estar abierta para que el maestr
 ## Personalizar
 
 - **`config.js`**: título, textos de cada juego, avatares, valores iniciales, puntos de la carrera y tajadas de la ruleta.
-- **`preguntas.js`**: las preguntas. Los subtítulos en japonés se apagan con `MOSTRAR_JAPONES` en `config.js`.
+- **`preguntas.js`**: las preguntas. Cada una tiene nivel, tema, opciones y la posición de la correcta. El tiempo por nivel está en `NIVELES`, en `config.js`.
 - Si cambia el código, hay que subir el número `?v=…` en `index.html`, `player.html` y `maestro.html` para que los navegadores no usen archivos viejos.
 
 Firebase ya está configurado. Para usar otro proyecto, ver [guia_firebase.md](guia_firebase.md).

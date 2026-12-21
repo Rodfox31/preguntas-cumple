@@ -251,7 +251,10 @@ async function iniciar() {
     escuchar('fotos', (v) => { fotos = v; alCambiarJugadores(); });
     escuchar('participantes', (v) => { participantes = v; alCambiarJugadores(); });
     escuchar('juegos', (v) => { infoJuegos = v; if (estado.juego === 'hub') pintarHub(); });
-    escuchar('ajustes', (v) => { ajustes = Object.assign({}, AJUSTES_INICIALES, v); });
+    escuchar('ajustes', (v) => {
+      ajustes = Object.assign({}, AJUSTES_INICIALES, v);
+      if (estado.fase === 'sala') pintarSala();
+    });
     escuchar('tv', (v) => {
       porId('titulo').textContent = v.titulo || TITULO;
       porId('cartel').textContent = v.mensaje || '';

@@ -46,6 +46,7 @@ const AVATARES = ['🦊', '🐼', '🦁', '🐸', '🐵', '🦄', '🐙', '🐧'
 
 // ✏️ Valores iniciales; el maestro los puede cambiar desde su pantalla.
 const AJUSTES_INICIALES = {
+  nivel: 'simple', // nivel de la trivia (ver NIVELES)
   preguntas: 20, // preguntas por partida de trivia (se eligen al azar)
   meta: 100,     // toques para llegar a la meta en la carrera
   giros: 1,      // giros por jugador en la ruleta
@@ -80,9 +81,11 @@ const SECTORES = [
    Trivia
    --------------------------------------------------------- */
 
-// ✏️ Subtítulos en japonés debajo de cada pregunta y respuesta (en la TV).
-//    Poné false para mostrar solo el español.
-const MOSTRAR_JAPONES = true;
+// ✏️ Niveles de dificultad. "tiempo": segundos para responder cada pregunta.
+const NIVELES = {
+  simple: { nombre: 'Simple', tiempo: 20 },
+  intermedio: { nombre: 'Intermedio', tiempo: 25 },
+};
 
 /*
   ✏️ Puntos que la trivia aporta al ranking: los puntos de la partida se

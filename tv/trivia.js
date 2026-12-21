@@ -53,24 +53,54 @@ JUEGOS_TV.trivia = (() => {
 
   const empezar = () => irAPregunta(0, elegirPreguntas());
 
+  const nivelElegido = () => (NIVELES[ajustes.nivel] ? ajustes.nivel : AJUSTES_INICIALES.nivel);
+  const detalleSala = () => `Nivel ${NIVELES[nivelElegido()].nombre.toLowerCase()}`;
+
+  /** Cuántas preguntas tocan de cada tema para mantener la proporción del nivel. */
+  function repartir(grupos, cantidad, total) {
+    const partes = mezclar(Object.keys(grupos)).map((tema) => {
+      const exacto = (cantidad * grupos[tema].length) / total;
+      return { tema, cuantas: Math.floor(exacto), resto: exacto % 1 };
+    });
+    let faltan = cantidad - partes.reduce((suma, p) => suma + p.cuantas, 0);
+    partes.sort((a, b) => b.resto - a.resto).forEach((p) => {
+      if (faltan > 0) { p.cuantas++; faltan--; }
+    });
+    return partes;
+  }
+
   /**
-   * Elige las preguntas al azar (devuelve sus posiciones en PREGUNTAS).
-   * Recuerda las que ya salieron (en esta TV) y no las repite hasta usar todas;
-   * cuando no alcanzan las nuevas, completa con otras y empieza a contar de nuevo.
+   * Elige al azar las preguntas del nivel (devuelve sus posiciones en PREGUNTAS).
+   * Recuerda las que ya salieron (en esta TV): en cada tema usa primero las
+   * nuevas y, cuando no alcanzan, completa con otras y empieza a contar de nuevo.
    */
   function elegirPreguntas() {
     let usadas = [];
     try { usadas = JSON.parse(localStorage.getItem(CLAVE_USADAS)) || []; } catch (e) { usadas = []; }
-    const posiciones = PREGUNTAS.map((_, i) => i);
-    const nuevas = mezclar(posiciones.filter((i) => usadas.indexOf(PREGUNTAS[i].id) === -1));
-    const repetidas = mezclar(posiciones.filter((i) => usadas.indexOf(PREGUNTAS[i].id) !== -1));
-    const cantidad = Math.max(1, Math.min(ajustes.preguntas, PREGUNTAS.length));
-    const elegidas = mezclar(nuevas.concat(repetidas).slice(0, cantidad));
-    const idsElegidos = elegidas.map((i) => PREGUNTAS[i].id);
-    // Si alcanzaron las nuevas se suman a las usadas; si no, se arranca otra vuelta con estas
-    const proximas = nuevas.length >= cantidad ? usadas.concat(idsElegidos) : idsElegidos;
-    try { localStorage.setItem(CLAVE_USADAS, JSON.stringify(proximas)); } catch (e) { /* sin almacenamiento */ }
-    return elegidas;
+    const nivel = nivelElegido();
+    const grupos = {};           // tema → posiciones
+    let total = 0;
+    PREGUNTAS.forEach((p, i) => {
+      if (p.nivel !== nivel) return;
+      (grupos[p.tema] = grupos[p.tema] || []).push(i);
+      total++;
+    });
+    const cantidad = Math.max(1, Math.min(ajustes.preguntas, total));
+    let elegidas = [];
+    repartir(grupos, cantidad, total).forEach(({ tema, cuantas }) => {
+      const yaSalio = (i) => usadas.indexOf(PREGUNTAS[i].id) !== -1;
+      const nuevas = mezclar(grupos[tema].filter((i) => !yaSalio(i)));
+      const repetidas = mezclar(grupos[tema].filter(yaSalio));
+      const deEsteTema = nuevas.concat(repetidas).slice(0, cuantas);
+      if (nuevas.length < cuantas) {
+        const ids = grupos[tema].map((i) => PREGUNTAS[i].id);
+        usadas = usadas.filter((id) => ids.indexOf(id) === -1);
+      }
+      usadas = usadas.concat(deEsteTema.map((i) => PREGUNTAS[i].id));
+      elegidas = elegidas.concat(deEsteTema);
+    });
+    try { localStorage.setItem(CLAVE_USADAS, JSON.stringify(usadas)); } catch (e) { /* sin almacenamiento */ }
+    return mezclar(elegidas);
   }
 
   async function irAPregunta(indice, orden) {
@@ -83,7 +113,7 @@ JUEGOS_TV.trivia = (() => {
       indice,
       total: orden.length,
       orden,
-      duracion: p.tiempo,
+      duracion: p.tiempo || NIVELES[p.nivel].tiempo,
       opciones: p.opciones.length,
       inicio: MARCA_SERVIDOR(),
     };
@@ -136,33 +166,19 @@ JUEGOS_TV.trivia = (() => {
 
   /* ---------- Pregunta en curso ---------- */
 
-  /** Texto en español y, debajo, el subtítulo en japonés (si está activado y la pregunta lo tiene). */
-  function textoConSubtitulo(destino, espanol, japones) {
-    destino.textContent = '';
-    destino.appendChild(crear('span', 'texto-es', espanol));
-    if (MOSTRAR_JAPONES && japones) {
-      const ja = crear('span', 'texto-ja', japones);
-      ja.lang = 'ja';
-      destino.appendChild(ja);
-    }
-  }
-
-  const opcionJa = (p, i) => (Array.isArray(p.opcionesJa) ? p.opcionesJa[i] : '');
+  const encabezado = () => `Pregunta ${estado.indice + 1} de ${estado.orden.length} · ${TEMAS[preguntaActual().tema]}`;
 
   function mostrarPregunta() {
     const p = preguntaActual();
     mostrarPantalla('pregunta');
-    el.preguntaNumero.textContent = `Pregunta ${estado.indice + 1} de ${estado.orden.length}`;
-    textoConSubtitulo(el.preguntaTexto, p.pregunta, p.preguntaJa);
+    el.preguntaNumero.textContent = encabezado();
+    el.preguntaTexto.textContent = p.pregunta;
     el.preguntaTexto.classList.toggle('larga', p.pregunta.length > 70);
 
     el.opciones.textContent = '';
-    el.opciones.classList.toggle('bilingue', MOSTRAR_JAPONES && !!p.preguntaJa);
     p.opciones.forEach((texto, i) => {
       const opcion = crear('div', `opcion opcion--${FORMAS[i].clase}`);
-      const etiqueta = crear('span', 'opcion-texto');
-      textoConSubtitulo(etiqueta, texto, opcionJa(p, i));
-      opcion.append(iconoForma(i), etiqueta);
+      opcion.append(iconoForma(i), crear('span', 'opcion-texto', texto));
       el.opciones.appendChild(opcion);
     });
     actualizarContador();
@@ -269,15 +285,13 @@ JUEGOS_TV.trivia = (() => {
     const p = preguntaActual();
     const ultima = estado.indice + 1 >= estado.orden.length;
     mostrarPantalla('resultados');
-    el.resNumero.textContent = `Pregunta ${estado.indice + 1} de ${estado.orden.length}`;
-    textoConSubtitulo(el.resPregunta, p.pregunta, p.preguntaJa);
+    el.resNumero.textContent = encabezado();
+    el.resPregunta.textContent = p.pregunta;
 
     el.resCorrecta.textContent = '';
     const marca = iconoForma(p.correcta);
     marca.classList.add(`forma--${FORMAS[p.correcta].clase}`);
-    const texto = crear('span', 'correcta-texto');
-    textoConSubtitulo(texto, p.opciones[p.correcta], opcionJa(p, p.correcta));
-    el.resCorrecta.append(marca, texto);
+    el.resCorrecta.append(marca, crear('span', 'correcta-texto', p.opciones[p.correcta]));
 
     // Gráfico de barras: cuántos eligieron cada opción
     const conteo = p.opciones.map((_, i) => Number((estado.conteo || [])[i]) || 0);
@@ -322,5 +336,5 @@ JUEGOS_TV.trivia = (() => {
     else if (estado.fase === 'resultados') pintarTop();
   }
 
-  return { alAbrir, empezar, mostrar, avanzar, terminar, alCambiarJugadores, soltar };
+  return { detalleSala, alAbrir, empezar, mostrar, avanzar, terminar, alCambiarJugadores, soltar };
 })();

@@ -12,6 +12,7 @@
      avanzar(forzar)  OK del control remoto o del maestro
      terminar()    corta donde esté y suma los puntos conseguidos
      alCambiarJugadores()
+     detalleSala() texto para la sala de entrada (opcional)
      soltar()      frena relojes y deja de escuchar Firebase
    Lo que comparten (sala de entrada, podio, tabla y suma de puntos) está acá.
    ========================================================= */
@@ -143,6 +144,9 @@ function mostrarSala() {
 }
 
 function pintarSala() {
+  const detalle = JUEGOS_TV[estado.juego].detalleSala ? JUEGOS_TV[estado.juego].detalleSala() : '';
+  porId('salaDetalle').textContent = detalle;
+  porId('salaDetalle').hidden = !detalle;
   const lista = participanConectados().sort((a, b) => participantes[a.id] - participantes[b.id]);
   const nuevos = lista.filter((j) => enSalaAntes.indexOf(j.id) === -1).map((j) => j.id);
   if (nuevos.length) sonido.tocar('entrada');

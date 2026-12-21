@@ -23,9 +23,12 @@ let host = null;
 let abierto = null;        // jugador con el detalle desplegado
 
 const AJUSTES = {
-  trivia: { campo: 'preguntas', texto: 'Preguntas', valores: [5, 10, 15, 20] },
-  carrera: { campo: 'meta', texto: 'Toques', valores: [60, 100, 150, 200] },
-  ruleta: { campo: 'giros', texto: 'Giros por jugador', valores: [1, 2, 3] },
+  trivia: [
+    { campo: 'nivel', texto: 'Nivel', valores: Object.keys(NIVELES), nombre: (v) => NIVELES[v].nombre },
+    { campo: 'preguntas', texto: 'Preguntas', valores: [5, 10, 15, 20] },
+  ],
+  carrera: [{ campo: 'meta', texto: 'Toques', valores: [60, 100, 150, 200] }],
+  ruleta: [{ campo: 'giros', texto: 'Giros por jugador', valores: [1, 2, 3] }],
 };
 
 const teleLista = () => !!host && host.conectado === true;
@@ -79,7 +82,7 @@ function describir() {
   }
   if (estado.fase === 'podio') return { titulo: estado.juego === 'final' ? 'Podio final' : `Podio · ${nombre}`, texto: 'Los puntos ya están sumados.', boton: 'Ver tabla completa' };
   if (estado.fase === 'tabla') return { titulo: estado.juego === 'final' ? 'Tabla final' : `Tabla · ${nombre}`, texto: '', boton: 'Volver al ranking' };
-  if (estado.fase === 'sala') return { titulo: `${nombre} · esperando`, texto: dentro === 1 ? 'Entró 1 jugador.' : `Entraron ${dentro} jugadores.`, boton: dentro ? 'Empezar' : '' };
+  if (estado.fase === 'sala') return { titulo: `${nombre}${estado.juego === 'trivia' ? ` ${(NIVELES[ajustes.nivel] || NIVELES.simple).nombre.toLowerCase()}` : ''} · esperando`, texto: dentro === 1 ? 'Entró 1 jugador.' : `Entraron ${dentro} jugadores.`, boton: dentro ? 'Empezar' : '' };
   if (estado.fase === 'pregunta') return { titulo: `Pregunta ${estado.indice + 1} de ${estado.total}`, texto: 'Se cierra sola cuando responden todos o se acaba el tiempo.', boton: 'Cerrar pregunta' };
   if (estado.fase === 'resultados') return { titulo: `Resultados ${estado.indice + 1} de ${estado.total}`, texto: '', boton: estado.indice + 1 < estado.total ? 'Siguiente pregunta' : 'Ver podio' };
   if (estado.fase === 'corriendo') return { titulo: '¡Carrera en marcha!', texto: 'Termina sola cuando llegan todos o se acaba el tiempo.' };
@@ -137,17 +140,20 @@ function pintarJuegos() {
     abrir.addEventListener('click', () => ordenar('abrir', { juego }));
 
     const opciones = crear('div', 'm-juego-opciones');
-    const conf = AJUSTES[juego];
-    const etiqueta = crear('label', '', `${conf.texto} `);
-    const selector = crear('select');
-    conf.valores.forEach((v) => {
-      const o = crear('option', '', String(v));
-      o.value = v;
-      o.selected = ajustes[conf.campo] === v;
-      selector.appendChild(o);
+    AJUSTES[juego].forEach((conf) => {
+      const etiqueta = crear('label', '', `${conf.texto} `);
+      const selector = crear('select');
+      selector.dataset.ajuste = conf.campo;
+      conf.valores.forEach((v) => {
+        const o = crear('option', '', conf.nombre ? conf.nombre(v) : String(v));
+        o.value = v;
+        o.selected = ajustes[conf.campo] === v;
+        selector.appendChild(o);
+      });
+      selector.addEventListener('change', () => guardar(`ajustes/${conf.campo}`, conf.valores[selector.selectedIndex]));
+      etiqueta.appendChild(selector);
+      opciones.appendChild(etiqueta);
     });
-    selector.addEventListener('change', () => guardar(`ajustes/${conf.campo}`, Number(selector.value)));
-    etiqueta.appendChild(selector);
 
     const disponible = crear('label', '');
     const casilla = crear('input');
@@ -155,7 +161,7 @@ function pintarJuegos() {
     casilla.checked = !info.cerrado;
     casilla.addEventListener('change', () => guardar(`juegos/${juego}/cerrado`, casilla.checked ? null : true));
     disponible.append(casilla, document.createTextNode(' Disponible'));
-    opciones.append(etiqueta, disponible);
+    opciones.appendChild(disponible);
 
     fila.append(textos, abrir, opciones);
     caja.appendChild(fila);
@@ -282,7 +288,7 @@ function iniciar() {
   escuchar('fotos', (v) => { fotos = v || {}; pintarJugadores(); });
   escuchar('participantes', (v) => { participantes = v || {}; pintarAhora(); });
   escuchar('juegos', (v) => { infoJuegos = v || {}; pintarTodo(); });
-  escuchar('ajustes', (v) => { ajustes = Object.assign({}, AJUSTES_INICIALES, v); pintarJuegos(); });
+  escuchar('ajustes', (v) => { ajustes = Object.assign({}, AJUSTES_INICIALES, v); pintarAhora(); pintarJuegos(); });
   escuchar('tv', (v) => { tv = v || {}; pintarTele(); });
   escuchar('host', (v) => { host = v; pintarTele(); });
   document.addEventListener('pointerdown', mantenerPantallaEncendida, { once: true });
