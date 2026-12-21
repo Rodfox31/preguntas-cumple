@@ -1,4 +1,4 @@
-# Guía rápida: conectar la trivia con Firebase (gratis, unos 5 minutos)
+# Guía rápida: conectar los juegos con Firebase (gratis, unos 5 minutos)
 
 ## 1. Crear el proyecto
 1. Entrá a <https://console.firebase.google.com> con tu cuenta de Google.
@@ -23,6 +23,6 @@ El modo de prueba deja la base abierta a cualquiera y se vence a los 30 días. E
 4. Fijate que esté el **`databaseURL`** (termina en `firebaseio.com` o `firebasedatabase.app`). Si no aparece, copialo de la parte de arriba de la página de Realtime Database.
 
 ## 5. Listo
-Subí los cambios a GitHub y abrí la página en la tele. Si en la sala de espera dice **"Conectado: listo para jugar"**, ya está.
+Subí los cambios a GitHub y abrí la página en la tele. Si abajo a la derecha dice **"Conectado"**, ya está.
 
 El plan gratis (Spark) alcanza de sobra: hasta 100 conexiones a la vez. Las claves de `config.js` no son secretas: lo que protege los datos son las reglas del paso 3.
