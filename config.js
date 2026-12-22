@@ -47,7 +47,7 @@ const AVATARES = ['🦊', '🐼', '🦁', '🐸', '🐵', '🦄', '🐙', '🐧'
 // ✏️ Valores iniciales; el maestro los puede cambiar desde su pantalla.
 const AJUSTES_INICIALES = {
   nivel: 'simple', // nivel de la trivia (ver NIVELES)
-  preguntas: 20, // preguntas por partida de trivia (se eligen al azar)
+  preguntas: 50, // preguntas por partida de trivia (se eligen al azar)
   meta: 100,     // toques para llegar a la meta en la carrera
   giros: 1,      // giros por jugador en la ruleta
 };
@@ -91,7 +91,8 @@ const NIVELES = {
   ✏️ Puntos que la trivia aporta al ranking: los puntos de la partida se
   dividen por este número y se redondean, para que queden en la misma
   escala que los otros juegos. Con 1000: 1.800 → 2, 3.400 → 3, 500 → 1.
-  Con 20 preguntas el máximo es 20; si querés que el máximo sea 10, poné 2000.
+  El máximo es un punto por pregunta: 50 con 50 preguntas. Para que el máximo
+  con 50 preguntas sea 10, usar 5000.
 */
 const PUNTOS_TRIVIA_POR_PUNTO = 1000;
 

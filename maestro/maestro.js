@@ -25,7 +25,7 @@ let abierto = null;        // jugador con el detalle desplegado
 const AJUSTES = {
   trivia: [
     { campo: 'nivel', texto: 'Nivel', valores: Object.keys(NIVELES), nombre: (v) => NIVELES[v].nombre },
-    { campo: 'preguntas', texto: 'Preguntas', valores: [5, 10, 15, 20] },
+    { campo: 'preguntas', texto: 'Preguntas', valores: [5, 10, 15, 20, 30, 40, 50] },
   ],
   carrera: [{ campo: 'meta', texto: 'Toques', valores: [60, 100, 150, 200] }],
   ruleta: [{ campo: 'giros', texto: 'Giros por jugador', valores: [1, 2, 3] }],

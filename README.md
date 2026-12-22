@@ -21,7 +21,7 @@ Tres juegos para una fiesta, con la tele como pantalla y hasta 30 celulares como
 
 | Juego | Cómo se juega | Puntos por partida |
 |---|---|---|
-| 🧠 **Trivia** | Preguntas en la tele, respuestas con 4 botones de colores. Más rápido, más puntos | Los puntos de la partida ÷ 1.000 (0 a 20 con 20 preguntas) |
+| 🧠 **Trivia** | Preguntas en la tele, respuestas con 4 botones de colores. Más rápido, más puntos | Los puntos de la partida ÷ 1.000 (como máximo, 1 por pregunta: 50 con 50 preguntas) |
 | 🏁 **Carrera** | Todos tocan a la vez; el avatar avanza hasta la meta | 10 para el primero, bajando hasta 1 para el último. Sin toques, 0 |
 | 🎡 **Ruleta** | Por turnos sorteados; cada uno gira desde su celular | Lo que salga, de 0 a 10 por giro |
 
