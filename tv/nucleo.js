@@ -250,7 +250,7 @@ function mostrarTabla() {
       avatarDe(jugadorDeFila(f)),
       crear('span', 'final-nombre', f.nombre),
       crear('span', 'final-detalle', f.detalle),
-      crear('span', 'final-puntos', (final ? '' : '+') + f.puntos),
+      crear('span', 'final-puntos', (final ? '' : '+') + formatoPuntos(f.puntos)),
     );
     lista.appendChild(fila);
   });

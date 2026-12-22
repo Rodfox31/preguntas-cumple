@@ -318,7 +318,7 @@ function mostrarInicio(yo) {
   pintarCara('inicioAvatar', yo);
   porId('inicioNombre').textContent = comoSeLlama(yo);
   porId('inicioPuesto').textContent = total > 0 ? `${mio.puesto}° de ${ranking.length}` : 'Todavía sin puntos';
-  porId('inicioTotal').textContent = total;
+  porId('inicioTotal').textContent = formatoPuntos(total);
   porId('inicioUnidad').textContent = total === 1 ? 'punto' : 'puntos';
 
   const lista = porId('jJuegos');
@@ -341,7 +341,7 @@ function mostrarInicio(yo) {
       });
       tarjeta.appendChild(boton);
     } else {
-      tarjeta.appendChild(crear('span', 'j-juego-puntos', String(puntosEn(yo, juego))));
+      tarjeta.appendChild(crear('span', 'j-juego-puntos', formatoPuntos(puntosEn(yo, juego))));
     }
     lista.appendChild(tarjeta);
   });

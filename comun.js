@@ -99,8 +99,10 @@ function listaDe(jugadores) {
 /** El apodo es lo que se ve en todos lados; si no hay, el nombre. */
 const comoSeLlama = (j) => (j && (j.apodo || j.nombre)) || '—';
 
-const puntosEn = (j, juego) => Number(j && j.totales && j.totales[juego]) || 0;
-const totalDe = (j) => ORDEN_JUEGOS.reduce((suma, juego) => suma + puntosEn(j, juego), 0);
+/** Dos decimales: evita restos como 9,299999 al sumar. */
+const redondear = (n) => Math.round((n || 0) * 100) / 100;
+const puntosEn = (j, juego) => redondear(Number(j && j.totales && j.totales[juego]));
+const totalDe = (j) => redondear(ORDEN_JUEGOS.reduce((suma, juego) => suma + puntosEn(j, juego), 0));
 
 /** Agrega el puesto a una lista ya ordenada; con los mismos puntos se comparte. */
 function conPuestos(lista, valor) {
@@ -157,12 +159,14 @@ function crear(etiqueta, clase, texto) {
   return e;
 }
 
-/** Convierte los puntos de la trivia a la escala del ranking: 1.800 → 2. */
+/** Convierte los puntos de la trivia a la escala del ranking: 1.850 → 1,85. */
 function puntosFinales(puntosTrivia) {
-  return Math.round((puntosTrivia || 0) / PUNTOS_TRIVIA_POR_PUNTO);
+  return redondear((puntosTrivia || 0) / PUNTOS_TRIVIA_POR_PUNTO);
 }
 
-const textoPuntos = (n) => `${n} ${n === 1 ? 'punto' : 'puntos'}`;
+/** Puntos del ranking: 5 → "5", 4.63 → "4,63". */
+const formatoPuntos = (n) => String(redondear(n)).replace('.', ',');
+const textoPuntos = (n) => `${formatoPuntos(n)} ${n === 1 ? 'punto' : 'puntos'}`;
 const formatoMiles = (n) => (n || 0).toLocaleString('es-AR');
 
 /* ---------------------------------------------------------

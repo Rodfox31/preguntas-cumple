@@ -8,7 +8,6 @@
 'use strict';
 
 JUEGOS_TV.trivia = (() => {
-  const PUNTOS_MAXIMOS = 1000;
   // Margen para las respuestas del último instante, que tardan un poco en llegar al servidor.
   const TOLERANCIA_MS = 1000;
   const CIRCUNFERENCIA_RELOJ = 2 * Math.PI * 44;
@@ -23,11 +22,11 @@ JUEGOS_TV.trivia = (() => {
   let timerReloj = null;
   let ultimoSegundo = null;
 
-  /** Correcta: de 1000 (al instante) a 500 (en el último segundo). Incorrecta o sin responder: 0. */
+  /** Incorrecta o sin responder: 0. Correcta: según la velocidad (ESCALA_TRIVIA en config.js). */
   function puntosPorRespuesta(acierto, msTardados, msTotales) {
     if (!acierto) return 0;
     const fraccion = Math.min(Math.max(msTardados / msTotales, 0), 1);
-    return Math.round(PUNTOS_MAXIMOS * (1 - fraccion / 2));
+    return Math.round(ESCALA_TRIVIA.alInstante - (ESCALA_TRIVIA.alInstante - ESCALA_TRIVIA.alFinal) * fraccion);
   }
 
   /** La partida usa un subconjunto de PREGUNTAS, en el orden guardado en estado.orden. */

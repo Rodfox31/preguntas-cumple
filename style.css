@@ -158,7 +158,7 @@ body.tv {
 .ranking-fila--1 .ranking-puesto, .ranking-fila--2 .ranking-puesto, .ranking-fila--3 .ranking-puesto { font-size: 1.3em; }
 .ranking-nombre { flex: 1; min-width: 0; margin: 0 1vw 0 0.8vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ranking-desglose { flex: none; font-size: 0.78em; opacity: 0.85; }
-.ranking-desglose span { display: inline-block; min-width: 4.4vw; }
+.ranking-desglose span { display: inline-block; min-width: 4.4vw; margin-right: 0.5vw; }
 .ranking-total { min-width: 5vw; flex: none; text-align: right; font-family: var(--fuente-titulo); font-weight: 400; font-size: 1.35em; color: var(--dorado); }
 .dos-columnas .ranking-fila { font-size: 2.6vh; }
 .dos-columnas .ranking-desglose { font-size: 0.68em; }

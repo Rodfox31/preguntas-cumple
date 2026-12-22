@@ -188,7 +188,7 @@ function pintarJugadores() {
     cabeza.setAttribute('aria-expanded', String(abierto === j.id));
     const textos = crear('span', 'm-juego-textos');
     textos.append(crear('strong', '', comoSeLlama(j)), crear('span', '', `${j.apodo ? `${j.nombre} · ` : ''}${j.conectado ? 'conectado' : 'desconectado'}`));
-    cabeza.append(crearAvatar(j, fotos[j.id]), textos, crear('span', 'm-total', String(totalDe(j))));
+    cabeza.append(crearAvatar(j, fotos[j.id]), textos, crear('span', 'm-total', formatoPuntos(totalDe(j))));
     cabeza.addEventListener('click', () => {
       abierto = abierto === j.id ? null : j.id;
       pintarJugadores();
@@ -208,12 +208,12 @@ function detalleDe(j) {
       b.type = 'button';
       b.setAttribute('aria-label', `${cambio > 0 ? 'Sumar' : 'Restar'} un punto de ${JUEGOS[juego].nombre} a ${comoSeLlama(j)}`);
       b.addEventListener('click', () => {
-        sala.child(`jugadores/${j.id}/totales/${juego}`).transaction((n) => Math.max(0, (n || 0) + cambio))
+        sala.child(`jugadores/${j.id}/totales/${juego}`).transaction((n) => Math.max(0, redondear((n || 0) + cambio)))
           .catch(() => aviso('No se pudo guardar. Prueba de nuevo.'));
       });
       return b;
     };
-    linea.append(crear('span', '', `${JUEGOS[juego].emoji} ${JUEGOS[juego].nombre}`), boton('−', -1), crear('strong', '', String(puntosEn(j, juego))), boton('+', 1));
+    linea.append(crear('span', '', `${JUEGOS[juego].emoji} ${JUEGOS[juego].nombre}`), boton('−', -1), crear('strong', '', formatoPuntos(puntosEn(j, juego))), boton('+', 1));
     detalle.appendChild(linea);
   });
   const quitar = crear('button', 'm-boton m-boton--peligro', 'Quitar jugador');

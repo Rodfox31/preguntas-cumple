@@ -30,13 +30,13 @@ function pintarHub() {
     const conMedalla = total > 0 && j.puesto <= 3;
     const fila = crear('li', `ranking-fila${conMedalla ? ` ranking-fila--${j.puesto}` : ''}${j.conectado ? '' : ' ranking-fila--ausente'}`);
     const desglose = crear('span', 'ranking-desglose');
-    ORDEN_JUEGOS.forEach((id) => desglose.appendChild(crear('span', '', `${JUEGOS[id].emoji} ${puntosEn(j, id)}`)));
+    ORDEN_JUEGOS.forEach((id) => desglose.appendChild(crear('span', '', `${JUEGOS[id].emoji} ${formatoPuntos(puntosEn(j, id))}`)));
     fila.append(
       crear('span', 'ranking-puesto', conMedalla ? MEDALLAS[j.puesto] : (total > 0 ? `${j.puesto}°` : '–')),
       avatarDe(j),
       crear('span', 'ranking-nombre', comoSeLlama(j)),
       desglose,
-      crear('span', 'ranking-total', String(total)),
+      crear('span', 'ranking-total', formatoPuntos(total)),
     );
     ranking.appendChild(fila);
   });
@@ -132,7 +132,7 @@ async function resultadoFinal() {
     id: j.id,
     puesto: j.puesto,
     puntos: totalDe(j),
-    detalle: ORDEN_JUEGOS.map((id) => `${JUEGOS[id].emoji} ${puntosEn(j, id)}`).join('  '),
+    detalle: ORDEN_JUEGOS.map((id) => `${JUEGOS[id].emoji} ${formatoPuntos(puntosEn(j, id))}`).join('  '),
   }));
   if (!filas.length) {
     toast('Todavía no hay jugadores.');

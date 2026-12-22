@@ -21,13 +21,13 @@ Tres juegos para una fiesta, con la tele como pantalla y hasta 30 celulares como
 
 | Juego | Cómo se juega | Puntos por partida |
 |---|---|---|
-| 🧠 **Trivia** | Preguntas en la tele, respuestas con 4 botones de colores. Más rápido, más puntos | Los puntos de la partida ÷ 1.000 (como máximo, 1 por pregunta: 50 con 50 preguntas) |
+| 🧠 **Trivia** | Preguntas en la tele, respuestas con 4 botones de colores. Más rápido, más puntos | Los puntos de la partida ÷ 1.000, con dos decimales (como máximo, 1 por pregunta: 50 con 50 preguntas) |
 | 🏁 **Carrera** | Todos tocan a la vez; el avatar avanza hasta la meta | 10 para el primero, bajando hasta 1 para el último. Sin toques, 0 |
 | 🎡 **Ruleta** | Por turnos sorteados; cada uno gira desde su celular | Lo que salga, de 0 a 10 por giro |
 
 Si un juego se repite, los puntos se acumulan.
 
-- **Trivia:** cada respuesta correcta da entre 1.000 (al instante) y 500 (en el último segundo). Hay dos niveles, **simple** e **intermedio** (difícil), con 50 preguntas cada uno: 20 de cultura general, 10 de bordado y tejido, 10 de Taylor Swift y 10 de galgos. Cada partida mantiene esa proporción y no repite preguntas hasta que salieron todas.
+- **Trivia:** los puntos dependen del acierto y de la velocidad. Una respuesta correcta da de 1.000 (al instante) a 500 (en el último segundo); una incorrecta o sin responder, 0. Se ajusta con `ESCALA_TRIVIA`, en `config.js`. Hay dos niveles, **simple** e **intermedio** (difícil), con 50 preguntas cada uno: 20 de cultura general, 10 de bordado y tejido, 10 de Taylor Swift y 10 de galgos. Cada partida mantiene esa proporción y no repite preguntas hasta que salieron todas.
 - **Carrera:** termina cuando llegan todos o a los 40 segundos.
 - **Ruleta:** hay 30 segundos para girar. Quien no gira vuelve al final de la fila una vez.
 - **Quien llega tarde** a un juego empezado entra en la pregunta siguiente (trivia) o al final de la fila (ruleta). La carrera hay que esperarla.

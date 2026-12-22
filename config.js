@@ -88,11 +88,18 @@ const NIVELES = {
 };
 
 /*
-  ✏️ Puntos que la trivia aporta al ranking: los puntos de la partida se
-  dividen por este número y se redondean, para que queden en la misma
-  escala que los otros juegos. Con 1000: 1.800 → 2, 3.400 → 3, 500 → 1.
-  El máximo es un punto por pregunta: 50 con 50 preguntas. Para que el máximo
-  con 50 preguntas sea 10, usar 5000.
+  ✏️ Escala de la trivia. Cada pregunta depende de dos cosas:
+  - si la respuesta es correcta: incorrecta o sin responder, 0;
+  - la velocidad: de "alInstante" a "alFinal" (en el último segundo), bajando
+    parejo con el tiempo que tarda. Entre dos aciertos suma más el más rápido.
+*/
+const ESCALA_TRIVIA = { alInstante: 1000, alFinal: 500 };
+
+/*
+  ✏️ Los puntos de la partida se dividen por este número al pasar al ranking,
+  con dos decimales para no perder la diferencia de velocidad.
+  Con 1000: 4.900 → 4,9 y 4.630 → 4,63. El máximo es un punto por pregunta:
+  50 con 50 preguntas. Para que el máximo con 50 preguntas sea 10, usar 5000.
 */
 const PUNTOS_TRIVIA_POR_PUNTO = 1000;
 
